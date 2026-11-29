@@ -2,6 +2,7 @@
 import Order from '../models/Order.js';
 import Cart from '../models/Cart.js';
 import Restaurant from '../models/Restaurant.js';
+import { getIO } from '../sockets/socket.js';
 
 // @desc    Place a new order (from cart)
 // @route   POST /api/orders
@@ -49,6 +50,9 @@ export const placeOrder = async (req, res) => {
     cart.items = [];
     cart.totalPrice = 0;
     await cart.save();
+
+    const io = getIO();
+    io.emit('newOrder', order);
 
     res.status(201).json({ order });
   } catch (err) {
@@ -122,6 +126,10 @@ export const updateOrderStatus = async (req, res) => {
     // Update status
     order.status = status;
     await order.save();
+
+    const io = getIO();
+    io.to(order._id.toString()).emit('orderStatusUpdated', order);
+    io.emit('orderUpdatedGlobal', order);
 
     res.json({ order });
   } catch (err) {
