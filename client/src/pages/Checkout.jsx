@@ -40,13 +40,15 @@ const Checkout = () => {
         setPlacingOrder(true);
 
         try {
-            await api.post('/orders', {
-            deliveryAddress: { street, city, pincode },
-            paymentMethod
-            });     
+            const res = await api.post('/orders', {
+                deliveryAddress: { street, city, pincode },
+                paymentMethod
+            });  
+            
+            const newOrderId = res.data.order._id; // Get the ID from the response
             // Order placed successfully! Redirect to home.
             alert('Order placed successfully!');
-            navigate('/');
+            navigate(`/orders/${newOrderId}`); // Redirect to tracking page
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to place order');
         } finally {
