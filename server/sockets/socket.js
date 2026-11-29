@@ -5,8 +5,9 @@ let io;
 export const initSocket = (server) => {
   io = new Server(server, {
     cors: {
-      origin: '*', // Allow connections from the frontend
-      methods: ['GET', 'POST']
+      origin: "https://probable-computing-machine-6v4r7pgrwq6f5w94-5173.app.github.dev", // Allow connections from the frontend
+      methods: ['GET', 'POST'],
+      credentials: true // Must be enabled so cookies and credentials can be passed
     }
   });
 

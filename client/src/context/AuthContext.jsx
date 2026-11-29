@@ -29,6 +29,7 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem('user', JSON.stringify(userData));
         localStorage.setItem('token', userToken);
         connectSocket();  // connecting after login
+        console.log('connectSocket called')
     };
 
     // Logout function
