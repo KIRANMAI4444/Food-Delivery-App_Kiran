@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { connectSocket, disconnectSocket } from '../lib/socket';
 
 const AuthContext = createContext();
 
@@ -27,6 +28,7 @@ export const AuthProvider = ({ children }) => {
         setToken(userToken);
         localStorage.setItem('user', JSON.stringify(userData));
         localStorage.setItem('token', userToken);
+        connectSocket();  // connecting after login
     };
 
     // Logout function
@@ -35,6 +37,7 @@ export const AuthProvider = ({ children }) => {
         setToken(null);
         localStorage.removeItem('user');
         localStorage.removeItem('token');
+        disconnectSocket();   //disconnecting login 
     };
 
     return (
