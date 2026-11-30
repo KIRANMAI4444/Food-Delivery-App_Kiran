@@ -46,7 +46,7 @@ export default function OrderTracking() {
     if (!order) return <div className="text-center mt-10">Loading order details...</div>;
 
     // Safely get the index of the current status. If not found, default to 0.
-    const currentIndex = STEPS.indexOf(order.status) !== -1 ? STEPS.indexOf(order.status) : 0;
+    const currentIndex = STEPS.indexOf(order.status?.toUpperCase()) !== -1 ? STEPS.indexOf(order.status?.toUpperCase()) : 0;
 
     // Safely get the ID snippet
     const orderIdSnippet = order._id ? order._id.slice(-6) : 'Unknown';
@@ -55,20 +55,25 @@ export default function OrderTracking() {
         <div className="max-w-xl mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
             <h1 className="text-2xl font-bold mb-2">Order #{orderIdSnippet}</h1>
             <p className="mb-6 text-gray-600">
-                Current Status: <span className="font-bold text-orange-500">{order.status || 'PLACED'}</span>
+                Current Status: <span className="font-bold text-orange-500">{(order.status || 'PLACED').toUpperCase()}</span>
             </p>
       
             <div className="space-y-4">
-                {STEPS.map((step, i) => (
-                    <div key={step} className="flex items-center gap-4">
-                        <div className={`w-6 h-6 rounded-full flex items-center justify-center ${i <= currentIndex ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-400'}`}>
-                        {i <= currentIndex ? '✓' : ''}
+                {STEPS.map((step, i) => {
+                    // Compare safely: if safeStatus is 'PLACED', index is 0, so 0 <= 0 is true.
+                    const isActive = i <= (currentIndex >= 0 ? currentIndex : 0);
+          
+                    return (
+                        <div key={step} className="flex items-center gap-4">
+                            <div className={`w-6 h-6 rounded-full flex items-center justify-center ${isActive ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-400'}`}>
+                                {isActive ? '✓' : ''}
+                            </div>
+                            <span className={`text-lg ${isActive ? 'font-semibold text-black' : 'text-gray-400'}`}>
+                                {step.replaceAll('_', ' ')}
+                            </span>
                         </div>
-                        <span className={`text-lg ${i <= currentIndex ? 'font-semibold text-black' : 'text-gray-400'}`}>
-                        {step.replaceAll('_', ' ')}
-                        </span>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
 
             <Link to="/" className="block text-center mt-8 text-orange-500 hover:underline">
