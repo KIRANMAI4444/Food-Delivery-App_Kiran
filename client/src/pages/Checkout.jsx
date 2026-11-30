@@ -40,13 +40,16 @@ const Checkout = () => {
         setPlacingOrder(true);
 
         try {
+            // 1. Send the order to the backend
             const res = await api.post('/orders', {
                 deliveryAddress: { street, city, pincode },
                 paymentMethod
             });  
             
+            // 2. Extract the new ID using res.data.order._id
             const newOrderId = res.data.order._id; // Get the ID from the response
             // Order placed successfully! Redirect to home.
+            // 3. Show alert and redirect
             alert('Order placed successfully!');
             navigate(`/orders/${newOrderId}`); // Redirect to tracking page
         } catch (err) {

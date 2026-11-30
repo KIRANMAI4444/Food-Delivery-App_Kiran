@@ -54,7 +54,7 @@ export const placeOrder = async (req, res) => {
     const io = getIO();
     io.emit('newOrder', order);
 
-    res.status(201).json({ order });
+    res.status(201).json({ order });// If it says { order }, then res.data.order._id works.
   } catch (err) {
     console.error('Place order error:', err.message);
     res.status(500).json({ message: 'Server error', error: err.message });
