@@ -106,7 +106,7 @@ export const updateOrderStatus = async (req, res) => {
     const { status } = req.body;
 
     // Valid statuses
-    const validStatuses = ['confirmed', 'preparing', 'out_for_delivery', 'delivered', 'cancelled'];
+    const validStatuses = ['PLACED', 'CONFIRMED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED'];
     if (!validStatuses.includes(status)) {
       return res.status(400).json({ message: 'Invalid status' });
     }
@@ -135,5 +135,24 @@ export const updateOrderStatus = async (req, res) => {
   } catch (err) {
     console.error('Update order status error:', err.message);
     res.status(500).json({ message: 'Server error', error: err.message });
+  }
+};
+
+// @desc    Get a single order by ID
+// @route   GET /api/orders/:id
+// @access  Private (Customer who placed it)
+export const getOrderById = async (req, res) => {
+  try {
+    const order = await Order.findById(req.params.id)
+      .populate('user', 'name email')
+      .populate('restaurant', 'name address');
+
+    if (!order) {
+      return res.status(404).json({ message: 'Order not found' });
+    }
+
+    res.json({ order });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
 };
