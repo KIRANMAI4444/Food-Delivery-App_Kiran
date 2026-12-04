@@ -8,6 +8,7 @@ import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import ProtectedRoute from './components/ProtectedRoute';
 import OrderTracking from './pages/OrderTracking';
+import RestaurantDashboard from './pages/RestaurantDashboard';
 
 function App() {
   const { user, logout } = useAuth();
@@ -51,6 +52,7 @@ function App() {
           <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
           <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
           <Route path="/orders/:orderId" element={<ProtectedRoute><OrderTracking /></ProtectedRoute>} />
+          <Route path="/restaurant-dashboard" element={<RestaurantDashboard />} />
         </Routes>
       </main>
 
