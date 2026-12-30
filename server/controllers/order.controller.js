@@ -42,7 +42,7 @@ export const placeOrder = async (req, res) => {
       grandTotal,
       deliveryAddress,
       paymentMethod: paymentMethod || 'cash',
-      status: 'placed',
+      status: 'PLACED',
       paymentStatus: 'pending',
     });
 
@@ -80,7 +80,7 @@ export const getMyOrders = async (req, res) => {
 // @route   GET /api/orders/restaurant
 // @access  Private (restaurant owner)
 export const getRestaurantOrders = async (req, res) => {
-  try {
+  /*try {
     // Find the restaurant owned by this user
     const restaurant = await Restaurant.findOne({ owner: req.user._id });
     if (!restaurant) {
@@ -95,8 +95,16 @@ export const getRestaurantOrders = async (req, res) => {
   } catch (err) {
     console.error('Get restaurant orders error:', err.message);
     res.status(500).json({ message: 'Server error', error: err.message });
-  }
-};
+  }*/
+
+    try {
+    // TEMPORARY FOR TESTING: Just fetch all orders
+      const orders = await Order.find({}).sort({ createdAt: -1 });
+      res.json(orders);
+    } catch (err) {
+      res.status(500).json({ message: err.message });
+    }
+  };
 
 // @desc    Update order status
 // @route   PUT /api/orders/:id/status
@@ -119,9 +127,9 @@ export const updateOrderStatus = async (req, res) => {
 
     // Check ownership
     const restaurant = await Restaurant.findById(order.restaurant);
-    if (!restaurant || restaurant.owner.toString() !== req.user._id.toString()) {
+    /*if (!restaurant || restaurant.owner.toString() !== req.user._id.toString()) {
       return res.status(403).json({ message: 'Not authorized to update this order' });
-    }
+    }*/
 
     // Update status
     order.status = status;

@@ -7,8 +7,7 @@ export default function RestaurantDashboard() {
     const [loading, setLoading] = useState(true);
 
     //REAL MONGODB RESTAURANT ID 
-    //curl -X POST http://localhost:5000/api/auth/login -H "Content-Type: application/json" -d '{"email":"owner@test.com","password":"secret123"}'
-    const restaurantId = "6acf70f859567ac9fd665e4a"; 
+    const restaurantId = "6acf720059567ac9fd665e4b";
 
     useEffect(() => {
         // 1. Fetch existing orders for this restaurant
